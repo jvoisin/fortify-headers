@@ -84,6 +84,7 @@ RUNTIME_TARGETS= \
 	test_snprintf_dynamic         \
 	test_snprintf_static          \
 	test_sprintf                  \
+	test_sprintf_dynamic_size     \
 	test_sprintf_62               \
 	test_stpcpy_dynamic_write     \
 	test_stpcpy_static_write      \
@@ -116,6 +117,7 @@ RUNTIME_TARGETS= \
 	test_vsnprintf_dynamic        \
 	test_vsnprintf_static         \
 	test_vsprintf                 \
+	test_vsprintf_dynamic_size    \
 	test_wcrtomb                  \
 	test_wcsnrtombs_dynamic       \
 	test_wcsnrtombs_static        \
