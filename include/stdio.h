@@ -99,7 +99,7 @@ __fortify_access(read_only, 2)
 _FORTIFY_FN(vsprintf) int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
                                    __builtin_va_list __v)
 {
-	size_t __b = __bos(__s, 2);
+	size_t __b = __bos(__s, 1);
 	int __r;
 
 	if (__b) {
@@ -140,7 +140,7 @@ _FORTIFY_FN(snprintf) int snprintf(char *__s, size_t __n,
 __fortify__format(printf, 2, 3)
 _FORTIFY_FN(sprintf) int sprintf(char *__s, const char *__f, ...)
 {
-	size_t __b = __bos(__s, 2);
+	size_t __b = __bos(__s, 1);
 	int __r;
 
 	if (__b) {
