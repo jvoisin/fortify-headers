@@ -17,8 +17,10 @@ dist: clean
 	gzip fortify-headers-$(VERSION).tar
 	rm -rf fortify-headers-$(VERSION)
 
+check:
+	$(MAKE) -C tests check
+
 clean:
 	rm -f fortify-headers-$(VERSION).tar.gz
 
-.PHONY:
-	install uninstall dist clean
+.PHONY: install uninstall dist check clean
