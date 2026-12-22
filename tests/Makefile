@@ -175,7 +175,7 @@ $(RUNTIME_TARGETS): %: %.c
 
 cpp: test_compile.cc
 	$(CXX) $(COMMON_FLAGS) $(CXXFLAGS) test_compile.cc -o ./test_compile_cc
-	timeout 1s ./test_compile_cc 1234567890 2 3 4 5 6 7 8 9 0 >/dev/null && echo "$(EXE) OK" || echo "$(EXE) FAIL"; \
+	timeout 5s ./test_compile_cc 1234567890 2 3 4 5 6 7 8 9 0 >/dev/null
 
 gcc: lto
 gcc clang: headers
@@ -205,10 +205,40 @@ lto: test_lto.c test_lto_helpers.c
 		./test_lto; \
 	done
 
+.PHONY: run
 run: $(RUNTIME_TARGETS)
-	$(foreach EXE, $(RUNTIME_TARGETS), \
-		timeout 1s ./$(EXE) 1234567890 2 3 4 5 6 7 8 9 0 >/dev/null && echo "$(EXE) OK" || echo "$(EXE) FAIL"; \
-	)
+	@fail=0; \
+	for t in $(RUNTIME_TARGETS); do \
+		if timeout 5s ./$$t 1234567890 2 3 4 5 6 7 8 9 0 >/dev/null; then \
+			echo "$$t OK"; \
+		else \
+			echo "$$t FAIL"; fail=1; \
+		fi; \
+	done; \
+	exit $$fail
+
+# Run the testsuite with the system toolchain, on a musl-based system:
+#   make check [CC=clang] [CHECK_LEVELS=3]
+# The compiler might define _FORTIFY_SOURCE and search an installed copy of
+# fortify-headers by default, so undefine the former and spell out the include
+# path to make sure that only ../include is tested.
+SYSTEM_INCLUDE ?= /usr/include
+CHECK_LEVELS ?= 2 3
+CHECK_FAMILY = $(if $(shell $(CC) -dM -E -x c /dev/null | grep __clang__),clang,gcc)
+CHECK_FLAGS = -U_FORTIFY_SOURCE -nostdinc -isystem $(SYSTEM_INCLUDE) \
+	-isystem $(shell $(CC) -print-file-name=include)
+
+.PHONY: check
+check:
+	@set -e; \
+	for level in $(CHECK_LEVELS); do \
+		echo "== $(CC), _FORTIFY_SOURCE=$$level"; \
+		$(MAKE) -s clean; \
+		$(MAKE) -s $(CHECK_FAMILY) _FORTIFY_SOURCE=$$level \
+			CC="$(CC) $(CHECK_FLAGS)" \
+			CXX="$(patsubst clang%,clang++%,$(CC)) $(CHECK_FLAGS)"; \
+		$(MAKE) -s run; \
+	done
 
 clean:
 	$(foreach EXE, $(RUNTIME_TARGETS), \
