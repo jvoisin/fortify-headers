@@ -97,6 +97,8 @@ int vsnprintf(char * _FORTIFY_POS0 __s, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(vsnprintf)(__s, __n, __f, __v);
 }
 
+#define _FORTIFY_SSIZE_MAX ((~(size_t)0)>>1)
+
 _FORTIFY_FN(vsprintf)
 __fortify__format(printf, 2, 0)
 __fortify_access(write_only, 1)
@@ -107,8 +109,8 @@ int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
 	size_t __b = __bos(__s, 1);
 	int __r;
 
-	if (__b) {
-		__r = FORTIFY_HEADERS_INTERNAL_CALL(vsnprintf)(__s, __b, __f, __v);
+	if (__b != (size_t)-1) {
+		__r = FORTIFY_HEADERS_INTERNAL_CALL(vsnprintf)(__s, __b & _FORTIFY_SSIZE_MAX, __f, __v);
 		if (__r != -1 && (size_t)__r >= __b)
 			__builtin_trap();
 	} else {
@@ -150,8 +152,8 @@ int sprintf(char *__s, const char *__f, ...)
 	size_t __b = __bos(__s, 1);
 	int __r;
 
-	if (__b) {
-		__r = FORTIFY_HEADERS_INTERNAL_CALL(snprintf)(__s, __b, __f, __builtin_va_arg_pack());
+	if (__b != (size_t)-1) {
+		__r = FORTIFY_HEADERS_INTERNAL_CALL(snprintf)(__s, __b & _FORTIFY_SSIZE_MAX, __f, __builtin_va_arg_pack());
 		if (__r != -1 && (size_t)__r >= __b)
 			__builtin_trap();
 	} else {
