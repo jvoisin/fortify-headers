@@ -55,6 +55,8 @@ set_fortify_handler (void)
 
   sigaction (SIGILL, &sa, NULL);
   sigaction (SIGTRAP, &sa, NULL);
+  /* __builtin_trap() raises SIGFPE on s390x. */
+  sigaction (SIGFPE, &sa, NULL);
 }
 
 #define FAIL() \
