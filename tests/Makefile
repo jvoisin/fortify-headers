@@ -86,6 +86,8 @@ RUNTIME_TARGETS= \
 	test_sprintf                  \
 	test_sprintf_dynamic_size     \
 	test_sprintf_62               \
+	test_sprintf_subobject        \
+	test_sprintf_unknown_size     \
 	test_stpcpy_dynamic_write     \
 	test_stpcpy_static_write      \
 	test_stpncpy_dynamic_write    \
@@ -169,6 +171,10 @@ clang: $(RUNTIME_TARGETS) cpp
 
 all: gcc
 
+
+# -Wno-format in COMMON_FLAGS also disables -Wformat-truncation, and
+# -fhosted enables the printf builtins that GCC checks it with.
+test_sprintf_unknown_size: CFLAGS += -fhosted -Wformat -Wformat-truncation
 
 $(RUNTIME_TARGETS): %: %.c
 	$(CC) $(COMMON_FLAGS) $(CFLAGS) -o $@ $<
