@@ -78,8 +78,8 @@ void *memmove(void * _FORTIFY_POS0 __d,
 
 _FORTIFY_FN(memset)
 __fortify_access(write_only, 1, 3)
-__fortify_warning_if(__c != 0 && __n == 0, "'memset' will set `0` bytes; did you invert the arguments?")
 void *memset(void * _FORTIFY_POS0 __d, int __c, size_t __n)
+__fortify_warning_if(__c != 0 && __n == 0, "'memset' will set `0` bytes; did you invert the arguments?")
 {
 	size_t __b = __bos(__d, 0);
 
