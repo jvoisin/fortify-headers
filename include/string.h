@@ -41,9 +41,10 @@ extern "C" {
 #undef strncat
 #undef strncpy
 
+_FORTIFY_FN(memcpy)
 __fortify_access(write_only, 1, 3)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(memcpy) void *memcpy(void * _FORTIFY_POS0 __od,
+void *memcpy(void * _FORTIFY_POS0 __od,
                                  const void * _FORTIFY_POS0 __os, size_t __n)
 {
 	size_t __bd = __bos(__od, 0);
@@ -61,9 +62,10 @@ _FORTIFY_FN(memcpy) void *memcpy(void * _FORTIFY_POS0 __od,
 	return FORTIFY_HEADERS_INTERNAL_CALL(memcpy)(__od, __os, __n);
 }
 
+_FORTIFY_FN(memmove)
 __fortify_access(write_only, 1, 3)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(memmove) void *memmove(void * _FORTIFY_POS0 __d,
+void *memmove(void * _FORTIFY_POS0 __d,
                                    const void * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __bd = __bos(__d, 0);
@@ -74,9 +76,10 @@ _FORTIFY_FN(memmove) void *memmove(void * _FORTIFY_POS0 __d,
 	return FORTIFY_HEADERS_INTERNAL_CALL(memmove)(__d, __s, __n);
 }
 
+_FORTIFY_FN(memset)
 __fortify_access(write_only, 1, 3)
 __fortify_warning_if(__c != 0 && __n == 0, "'memset' will set `0` bytes; did you invert the arguments?")
-_FORTIFY_FN(memset) void *memset(void * _FORTIFY_POS0 __d, int __c, size_t __n)
+void *memset(void * _FORTIFY_POS0 __d, int __c, size_t __n)
 {
 	size_t __b = __bos(__d, 0);
 
@@ -89,9 +92,10 @@ _FORTIFY_FN(memset) void *memset(void * _FORTIFY_POS0 __d, int __c, size_t __n)
  || defined(_XOPEN_SOURCE) || defined(_GNU_SOURCE) \
  || defined(_BSD_SOURCE)
 #undef stpcpy
+_FORTIFY_FN(stpcpy)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(stpcpy) char *stpcpy(char * _FORTIFY_POS0 __d, const char *__s)
+char *stpcpy(char * _FORTIFY_POS0 __d, const char *__s)
 {
 	size_t __b = __bos(__d, 0);
 
@@ -101,9 +105,10 @@ _FORTIFY_FN(stpcpy) char *stpcpy(char * _FORTIFY_POS0 __d, const char *__s)
 }
 
 #undef stpncpy
+_FORTIFY_FN(stpncpy)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(stpncpy) char *stpncpy(char * _FORTIFY_POS0 __d, const char *__s,
+char *stpncpy(char * _FORTIFY_POS0 __d, const char *__s,
                                    size_t __n)
 {
 	size_t __b = __bos(__d, 0);
@@ -114,9 +119,10 @@ _FORTIFY_FN(stpncpy) char *stpncpy(char * _FORTIFY_POS0 __d, const char *__s,
 }
 #endif
 
+_FORTIFY_FN(strcat)
 __fortify_access(read_write, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strcat) char *strcat(char * _FORTIFY_POS0 __d, const char *__s)
+char *strcat(char * _FORTIFY_POS0 __d, const char *__s)
 {
 	size_t __b = __bos(__d, 0);
 
@@ -125,9 +131,11 @@ _FORTIFY_FN(strcat) char *strcat(char * _FORTIFY_POS0 __d, const char *__s)
 	return FORTIFY_HEADERS_INTERNAL_CALL(strcat)(__d, __s);
 }
 
+
+_FORTIFY_FN(strcpy)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strcpy) char *strcpy(char * _FORTIFY_POS0 __d, const char *__s)
+char *strcpy(char * _FORTIFY_POS0 __d, const char *__s)
 {
 	size_t __b = __bos(__d, 0);
 
@@ -136,9 +144,10 @@ _FORTIFY_FN(strcpy) char *strcpy(char * _FORTIFY_POS0 __d, const char *__s)
 	return FORTIFY_HEADERS_INTERNAL_CALL(strcpy)(__d, __s);
 }
 
+_FORTIFY_FN(strncat)
 __fortify_access(read_write, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strncat) char *strncat(char * _FORTIFY_POS0 __d, const char *__s,
+char *strncat(char * _FORTIFY_POS0 __d, const char *__s,
                                    size_t __n)
 {
 	size_t __b = __bos(__d, 0);
@@ -153,9 +162,10 @@ _FORTIFY_FN(strncat) char *strncat(char * _FORTIFY_POS0 __d, const char *__s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(strncat)(__d, __s, __n);
 }
 
+_FORTIFY_FN(strncpy)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strncpy) char *strncpy(char * _FORTIFY_POS0 __d,
+char *strncpy(char * _FORTIFY_POS0 __d,
                                    const char *__s, size_t __n)
 {
 	size_t __b = __bos(__d, 0);
@@ -167,9 +177,10 @@ _FORTIFY_FN(strncpy) char *strncpy(char * _FORTIFY_POS0 __d,
 
 #ifdef _GNU_SOURCE
 #undef mempcpy
+_FORTIFY_FN(mempcpy)
 __fortify_access(write_only, 1, 3)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(mempcpy) void *mempcpy(void * _FORTIFY_POS0 __d,
+void *mempcpy(void * _FORTIFY_POS0 __d,
                                    const void * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __bd = __bos(__d, 0);
@@ -184,9 +195,10 @@ _FORTIFY_FN(mempcpy) void *mempcpy(void * _FORTIFY_POS0 __d,
 #if defined(_GNU_SOURCE) || defined(_BSD_SOURCE)
 #undef strlcat
 #undef strlcpy
+_FORTIFY_FN(strlcat)
 __fortify_access(read_write, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strlcat) size_t strlcat(char * _FORTIFY_POS0 __d,
+size_t strlcat(char * _FORTIFY_POS0 __d,
                                     const char *__s, size_t __n)
 {
 	size_t __b = __bos(__d, 0);
@@ -196,9 +208,10 @@ _FORTIFY_FN(strlcat) size_t strlcat(char * _FORTIFY_POS0 __d,
 	return FORTIFY_HEADERS_INTERNAL_CALL(strlcat)(__d, __s, __n);
 }
 
+_FORTIFY_FN(strlcpy)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(strlcpy) size_t strlcpy(char * _FORTIFY_POS0 __d,
+size_t strlcpy(char * _FORTIFY_POS0 __d,
                                     const char *__s, size_t __n)
 {
 	size_t __b = __bos(__d, 0);

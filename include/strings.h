@@ -38,9 +38,10 @@ extern "C" {
  || (defined(_XOPEN_SOURCE) && _XOPEN_SOURCE+0 < 700)
 #undef bcopy
 #undef bzero
+_FORTIFY_FN(bcopy)
 __fortify_access(write_only, 2, 3)
 __fortify_access(read_only, 1, 3)
-_FORTIFY_FN(bcopy) void bcopy(const void * _FORTIFY_POS0 __s,
+void bcopy(const void * _FORTIFY_POS0 __s,
                               void * _FORTIFY_POS0 __d, size_t __n)
 {
 	size_t __bd = __bos(__d, 0);
@@ -51,8 +52,9 @@ _FORTIFY_FN(bcopy) void bcopy(const void * _FORTIFY_POS0 __s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(bcopy)(__s, __d, __n);
 }
 
+_FORTIFY_FN(bzero)
 __fortify_access(write_only, 1, 2)
-_FORTIFY_FN(bzero) void bzero(void * _FORTIFY_POS0 __s, size_t __n)
+void bzero(void * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __b = __bos(__s, 0);
 

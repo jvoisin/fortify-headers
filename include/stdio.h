@@ -41,9 +41,10 @@ extern "C" {
 #undef snprintf
 #undef sprintf
 
+_FORTIFY_FN(fgets)
 __fortify_access(write_only, 1, 2)
 __fortify_access(read_only, 3)
-_FORTIFY_FN(fgets) char *fgets(char * _FORTIFY_POS0 __s, int __n, FILE *__f)
+char *fgets(char * _FORTIFY_POS0 __s, int __n, FILE *__f)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -52,9 +53,10 @@ _FORTIFY_FN(fgets) char *fgets(char * _FORTIFY_POS0 __s, int __n, FILE *__f)
 	return FORTIFY_HEADERS_INTERNAL_CALL(fgets)(__s, __n, __f);
 }
 
+_FORTIFY_FN(fread)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 4)
-_FORTIFY_FN(fread) size_t fread(void * _FORTIFY_POS0 __d, size_t __n,
+size_t fread(void * _FORTIFY_POS0 __d, size_t __n,
                                 size_t __m, FILE *__f)
 {
 	size_t __b = __bos(__d, 0);
@@ -66,9 +68,10 @@ _FORTIFY_FN(fread) size_t fread(void * _FORTIFY_POS0 __d, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(fread)(__d, __n, __m, __f);
 }
 
+_FORTIFY_FN(fwrite)
 __fortify_access(read_only, 1)
 __fortify_access(write_only, 4)
-_FORTIFY_FN(fwrite) size_t fwrite(const void * _FORTIFY_POS0 __d, size_t __n,
+size_t fwrite(const void * _FORTIFY_POS0 __d, size_t __n,
                                   size_t __m, FILE *__f)
 {
 	size_t __b = __bos(__d, 0);
@@ -80,10 +83,11 @@ _FORTIFY_FN(fwrite) size_t fwrite(const void * _FORTIFY_POS0 __d, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(fwrite)(__d, __n, __m, __f);
 }
 
+_FORTIFY_FN(vsnprintf)
 __fortify__format(printf, 3, 0)
 __fortify_access(write_only, 1, 2)
 __fortify_access(read_only, 3)
-_FORTIFY_FN(vsnprintf) int vsnprintf(char * _FORTIFY_POS0 __s, size_t __n,
+int vsnprintf(char * _FORTIFY_POS0 __s, size_t __n,
                                      const char *__f, __builtin_va_list __v)
 {
 	size_t __b = __bos(__s, 0);
@@ -93,10 +97,11 @@ _FORTIFY_FN(vsnprintf) int vsnprintf(char * _FORTIFY_POS0 __s, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(vsnprintf)(__s, __n, __f, __v);
 }
 
+_FORTIFY_FN(vsprintf)
 __fortify__format(printf, 2, 0)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-_FORTIFY_FN(vsprintf) int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
+int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
                                    __builtin_va_list __v)
 {
 	size_t __b = __bos(__s, 1);
@@ -126,8 +131,9 @@ _FORTIFY_FN(vsprintf) int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
  * 3) not implementing these under clang, which is what we do for now
  */
 
+_FORTIFY_FN(snprintf)
 __fortify__format(printf, 3, 4)
-_FORTIFY_FN(snprintf) int snprintf(char *__s, size_t __n,
+int snprintf(char *__s, size_t __n,
                                     const char *__f, ...)
 {
 	size_t __b = __bos(__s, 0);
@@ -137,8 +143,9 @@ _FORTIFY_FN(snprintf) int snprintf(char *__s, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(snprintf)(__s, __n, __f, __builtin_va_arg_pack());
 }
 
+_FORTIFY_FN(sprintf)
 __fortify__format(printf, 2, 3)
-_FORTIFY_FN(sprintf) int sprintf(char *__s, const char *__f, ...)
+int sprintf(char *__s, const char *__f, ...)
 {
 	size_t __b = __bos(__s, 1);
 	int __r;

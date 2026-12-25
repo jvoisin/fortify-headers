@@ -38,8 +38,9 @@ extern "C" {
 #undef send
 #undef sendto
 
+_FORTIFY_FN(recv)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(recv) ssize_t recv(int __f, void * _FORTIFY_POS0 __s, size_t __n,
+ssize_t recv(int __f, void * _FORTIFY_POS0 __s, size_t __n,
                                int __fl)
 {
 	size_t __b = __bos(__s, 0);
@@ -49,8 +50,9 @@ _FORTIFY_FN(recv) ssize_t recv(int __f, void * _FORTIFY_POS0 __s, size_t __n,
 	return FORTIFY_HEADERS_INTERNAL_CALL(recv)(__f, __s, __n, __fl);
 }
 
+_FORTIFY_FN(recvfrom)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(recvfrom) ssize_t recvfrom(int __f, void * _FORTIFY_POS0 __s,
+ssize_t recvfrom(int __f, void * _FORTIFY_POS0 __s,
                                        size_t __n, int __fl,
                                        struct sockaddr *__a, socklen_t *__l)
 {
@@ -61,8 +63,9 @@ _FORTIFY_FN(recvfrom) ssize_t recvfrom(int __f, void * _FORTIFY_POS0 __s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(recvfrom)(__f, __s, __n, __fl, __a, __l);
 }
 
+_FORTIFY_FN(send)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(send) ssize_t send(int __f, const void * _FORTIFY_POS0 __s,
+ssize_t send(int __f, const void * _FORTIFY_POS0 __s,
                                size_t __n, int __fl)
 {
 	size_t __b = __bos(__s, 0);
@@ -72,8 +75,9 @@ _FORTIFY_FN(send) ssize_t send(int __f, const void * _FORTIFY_POS0 __s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(send)(__f, __s, __n, __fl);
 }
 
+_FORTIFY_FN(sendto)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(sendto) ssize_t sendto(int __f, const void * _FORTIFY_POS0 __s,
+ssize_t sendto(int __f, const void * _FORTIFY_POS0 __s,
                                    size_t __n, int __fl,
                                    const struct sockaddr *__a, socklen_t __l)
 {
