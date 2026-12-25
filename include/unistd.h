@@ -45,8 +45,9 @@ extern "C" {
 #undef ttyname_r
 #undef write
 
+_FORTIFY_FN(confstr)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(confstr) size_t confstr(int __n, char * _FORTIFY_POS0 __s, size_t __l)
+size_t confstr(int __n, char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
 	size_t __r = FORTIFY_HEADERS_INTERNAL_CALL(confstr)(__n, __s, __b > __l ? __l : __b);
@@ -56,8 +57,9 @@ _FORTIFY_FN(confstr) size_t confstr(int __n, char * _FORTIFY_POS0 __s, size_t __
 	return __r;
 }
 
+_FORTIFY_FN(getcwd)
 __fortify_access(write_only, 1, 2)
-_FORTIFY_FN(getcwd) char *getcwd(char * _FORTIFY_POS0 __s, size_t __l)
+char *getcwd(char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -68,8 +70,9 @@ _FORTIFY_FN(getcwd) char *getcwd(char * _FORTIFY_POS0 __s, size_t __l)
 
 #if defined(_GNU_SOURCE) || defined(_BSD_SOURCE)
 #undef getdomainname
+_FORTIFY_FN(getdomainname)
 __fortify_access(write_only, 1, 2)
-_FORTIFY_FN(getdomainname) int getdomainname(char * _FORTIFY_POS0 __s, size_t __l)
+int getdomainname(char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -88,8 +91,9 @@ _FORTIFY_FN(getgroups) int getgroups(int __l, gid_t * _FORTIFY_POS0 __s)
 	return FORTIFY_HEADERS_INTERNAL_CALL(getgroups)(__l, __s);
 }
 
+_FORTIFY_FN(gethostname)
 __fortify_access(write_only, 1, 2)
-_FORTIFY_FN(gethostname) int gethostname(char * _FORTIFY_POS0 __s, size_t __l)
+int gethostname(char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -98,8 +102,9 @@ _FORTIFY_FN(gethostname) int gethostname(char * _FORTIFY_POS0 __s, size_t __l)
 	return FORTIFY_HEADERS_INTERNAL_CALL(gethostname)(__s, __l);
 }
 
+_FORTIFY_FN(getlogin_r)
 __fortify_access(write_only, 1, 2)
-_FORTIFY_FN(getlogin_r) int getlogin_r(char * _FORTIFY_POS0 __s, size_t __l)
+int getlogin_r(char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -118,8 +123,9 @@ _FORTIFY_FN(pread) ssize_t pread(int __f, void * _FORTIFY_POS0 __s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(pread)(__f, __s, __n, __o);
 }
 
+_FORTIFY_FN(read)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(read) ssize_t read(int __f, void * _FORTIFY_POS0 __s, size_t __n)
+ssize_t read(int __f, void * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __b = __bos(__s, 0);
 
@@ -128,8 +134,9 @@ _FORTIFY_FN(read) ssize_t read(int __f, void * _FORTIFY_POS0 __s, size_t __n)
 	return FORTIFY_HEADERS_INTERNAL_CALL(read)(__f, __s, __n);
 }
 
+_FORTIFY_FN(readlink)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(readlink) ssize_t readlink(const char *__p,
+ssize_t readlink(const char *__p,
                                        char * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __b = __bos(__s, 0);
@@ -139,8 +146,9 @@ _FORTIFY_FN(readlink) ssize_t readlink(const char *__p,
 	return FORTIFY_HEADERS_INTERNAL_CALL(readlink)(__p, __s, __n);
 }
 
+_FORTIFY_FN(readlinkat)
 __fortify_access(write_only, 3, 4)
-_FORTIFY_FN(readlinkat) ssize_t readlinkat(int __f, const char *__p,
+ssize_t readlinkat(int __f, const char *__p,
                                            char * _FORTIFY_POS0 __s, size_t __n)
 {
 	size_t __b = __bos(__s, 0);
@@ -150,8 +158,9 @@ _FORTIFY_FN(readlinkat) ssize_t readlinkat(int __f, const char *__p,
 	return FORTIFY_HEADERS_INTERNAL_CALL(readlinkat)(__f, __p, __s, __n);
 }
 
+_FORTIFY_FN(ttyname_r)
 __fortify_access(write_only, 2, 3)
-_FORTIFY_FN(ttyname_r) int ttyname_r(int __f, char * _FORTIFY_POS0 __s,
+int ttyname_r(int __f, char * _FORTIFY_POS0 __s,
                                      size_t __n)
 {
 	size_t __b = __bos(__s, 0);
@@ -161,8 +170,9 @@ _FORTIFY_FN(ttyname_r) int ttyname_r(int __f, char * _FORTIFY_POS0 __s,
 	return FORTIFY_HEADERS_INTERNAL_CALL(ttyname_r)(__f, __s, __n);
 }
 
+_FORTIFY_FN(write)
 __fortify_access(read_only, 2, 3)
-_FORTIFY_FN(write) ssize_t write(int __f, const void * _FORTIFY_POS0 __s,
+ssize_t write(int __f, const void * _FORTIFY_POS0 __s,
                                  size_t __n)
 {
 	size_t __b = __bos(__s, 0);
