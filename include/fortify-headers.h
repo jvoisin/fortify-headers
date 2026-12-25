@@ -83,8 +83,8 @@
 #define __fortify__format(...)
 #endif
 
-#if __fortify_has_attribute(__diagnose_if)
-#define __fortify_warning_if(cond, msg) __attribute__ ((__diagnose_if (cond, msg, "warning")))
+#if __fortify_has_attribute(diagnose_if)
+#define __fortify_warning_if(cond, msg) __attribute__ ((diagnose_if (cond, msg, "warning")))
 #else
 #define __fortify_warning_if(cond, msg)
 #endif
