@@ -58,7 +58,13 @@ size_t confstr(int __n, char * _FORTIFY_POS0 __s, size_t __l)
 }
 
 _FORTIFY_FN(getcwd)
-__fortify_access(write_only, 1, 2)
+#if !defined(__GLIBC__)
+/* Despite POSIX.1-2001 leaving the behavior of getcwd() unspecified if buf is
+ * NULL, the glibc allocates the buffer dynamically using malloc(3) in this
+ * case, and write_only doesn't like NULL with a non-zero `size`.
+*/
+ __fortify_access(write_only, 1, 2)
+#endif
 char *getcwd(char * _FORTIFY_POS0 __s, size_t __l)
 {
 	size_t __b = __bos(__s, 0);
