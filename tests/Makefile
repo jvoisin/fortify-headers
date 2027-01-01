@@ -118,6 +118,7 @@ RUNTIME_TARGETS= \
 	test_vsnprintf_static         \
 	test_vsprintf                 \
 	test_vsprintf_dynamic_size    \
+	test_vsprintf_subobject       \
 	test_wcrtomb                  \
 	test_wcsnrtombs_dynamic       \
 	test_wcsnrtombs_static        \
