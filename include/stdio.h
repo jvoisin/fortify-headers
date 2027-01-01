@@ -101,7 +101,7 @@ _FORTIFY_FN(vsprintf)
 __fortify__format(printf, 2, 0)
 __fortify_access(write_only, 1)
 __fortify_access(read_only, 2)
-int vsprintf(char * _FORTIFY_POS0 __s, const char *__f,
+int vsprintf(char * _FORTIFY_POS1 __s, const char *__f,
                                    __builtin_va_list __v)
 {
 	size_t __b = __bos(__s, 1);
